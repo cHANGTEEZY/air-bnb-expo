@@ -33,7 +33,7 @@ haptics.selection(); // Haptic only
 ## Implementation
 
 - [Tab routes](src/app/(app)) use native tabs and a [native stack](https://docs.expo.dev/versions/v59.0.0/sdk/router/stack/) per tab.
-- [Explore](src/features/home/index.tsx) uses a virtualized grid, Expo Router search and an Expo UI sort menu on mobile. Web uses an inline search field and sort control.
+- [Explore](src/features/home/index.tsx) uses a virtualized grid, Expo Router search and an Expo UI sort menu on mobile. Web uses an inline search field and sort control. Explore-only pieces live in [home components](src/features/home/components).
 - [Stay details](src/features/home/stay-details.tsx) use a [React Native Modal](https://reactnative.dev/docs/0.89/modal) controlled by selection state in the grid. No detail route is pushed.
 - [Theme and layout](DESIGN.md) cover the shared design tokens and platform conventions.
 

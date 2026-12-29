@@ -1,1 +1,1 @@
-export { Saved as default } from "@/features/home";
+export { default } from "@/features/home/saved";

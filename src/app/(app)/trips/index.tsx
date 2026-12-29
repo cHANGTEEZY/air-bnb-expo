@@ -1,1 +1,1 @@
-export { Trips as default } from "@/features/home";
+export { default } from "@/features/home/trip-list";
