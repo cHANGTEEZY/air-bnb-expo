@@ -1,8 +1,8 @@
-import { type ReactNode } from "react";
-import { View } from "react-native";
+import { type ReactNode } from 'react';
+import { View } from 'react-native';
 
-import { ListGroup } from "heroui-native/list-group";
-import { Typography } from "heroui-native/text";
+import { ListGroup } from 'heroui-native/list-group';
+import { Typography } from 'heroui-native/text';
 
 type SettingsSectionProps = {
   title?: string;
@@ -38,7 +38,7 @@ export function SettingsSection({
           ) : null}
         </View>
       ) : null}
-      <ListGroup className={"overflow-hidden rounded-4xl " + className}>
+      <ListGroup className={'overflow-hidden rounded-4xl ' + className}>
         {children}
       </ListGroup>
     </View>
