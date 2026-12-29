@@ -18,5 +18,5 @@ The theme lives in [global.css](src/global.css). The navigation theme reads the 
 - Start each tab with a native stack. Let the first scroll view handle automatic content insets so UIKit can collapse the large title. Android uses its own toolbar.
 - Give the catalog 18 points of horizontal padding. Leave 14 points between columns and 22 between rows. Use two columns on common phone widths and reduce to one for narrow screens or large text.
 - Use square images with an 18-point radius. Place a white outlined heart on the photo with a 44-point touch target. Reserve the guest favorite badge for stays rated 4.97 or higher.
-- Present the selected stay in a full-screen native modal. Keep the close and save buttons above the photo and the trip total above the bottom safe area. Keep the source list mounted throughout.
+- Present the selected stay in a full-screen overlay that expands from the tapped card photo and returns to that photo when closed. Keep the close and save buttons above the photo and the trip total above the bottom safe area. Keep the source list mounted throughout.
 - Use the system appearance by default. Profile also offers light and dark modes.
