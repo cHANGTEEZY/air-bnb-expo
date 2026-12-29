@@ -58,7 +58,6 @@ export function StayGrid({ data, header, planned, empty }: StayGridProps) {
             width={(width - 36 - (columns - 1) * 14) / columns}
             fontScale={fontScale}
             planned={planned}
-            hidden={selected?.stay.id === stay.id}
             onPress={(bounds) => setSelected({ stay, bounds })}
             registerMeasure={registerMeasure}
           />
