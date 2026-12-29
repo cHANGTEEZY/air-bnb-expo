@@ -17,7 +17,6 @@ type StayCardProps = {
   width: number;
   fontScale: number;
   planned?: boolean;
-  hidden?: boolean;
   onPress: (bounds: StayBounds | null) => void;
   registerMeasure?: (stayId: string, measure: () => Promise<StayBounds | null>) => () => void;
 };
@@ -39,7 +38,6 @@ export function StayCard({
   width,
   fontScale,
   planned,
-  hidden,
   onPress,
   registerMeasure,
 }: StayCardProps) {
@@ -55,7 +53,7 @@ export function StayCard({
   }, [registerMeasure, stay.id]);
 
   return (
-    <View style={{ width, opacity: hidden ? 0 : 1 }}>
+    <View style={{ width }}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${stay.name} in ${stay.city}, ${dates ? dates + ", $" + stay.price * 2 + " for 2 nights" : "$" + stay.price + " per night"}, rated ${stay.rating}`}
