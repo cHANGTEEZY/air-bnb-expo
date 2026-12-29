@@ -11,7 +11,7 @@ To enable the optional Better Auth screens, copy `.env.example` to `.env` and se
 ## Try the demo
 
 - Search by destination, category or stay name. Filter by category and sort by price or rating.
-- Tap a photo to see its details. Close it to return to the same results and scroll position. Android Back also dismisses the modal.
+- Tap a photo to see its details. The photo expands from the card and returns to the same card when closed. Close it to return to the same results and scroll position. Android Back also dismisses the details.
 - Tap a heart to add or remove a favorite in Saved. Choose a weekend and add it to Trips. Open a planned stay to remove it.
 - Switch the theme in Profile → Appearance.
 
@@ -34,7 +34,7 @@ haptics.selection(); // Haptic only
 
 - [Tab routes](src/app/(app)) use native tabs and a [native stack](https://docs.expo.dev/versions/v59.0.0/sdk/router/stack/) per tab.
 - [Explore](src/features/home/index.tsx) uses a virtualized grid, Expo Router search and an Expo UI sort menu on mobile. Web uses an inline search field and sort control. Explore-only pieces live in [home components](src/features/home/components).
-- [Stay details](src/features/home/stay-details.tsx) use a [React Native Modal](https://reactnative.dev/docs/0.89/modal) controlled by selection state in the grid. No detail route is pushed.
+- [Stay details](src/features/home/stay-details.tsx) use a [React Native Modal](https://reactnative.dev/docs/0.89/modal) controlled by selection state in the grid. The photo expands from the tapped card with Reanimated and reverses on close. No detail route is pushed.
 - [Theme and layout](DESIGN.md) cover the shared design tokens and platform conventions.
 
 Run `bun run lint` and `npx tsc --noEmit` for static checks.

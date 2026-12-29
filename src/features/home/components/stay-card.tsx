@@ -3,10 +3,12 @@ import StarIcon from "@hugeicons/core-free-icons/StarIcon";
 import { HugeiconsIcon } from "@hugeicons/react-native";
 import { Image } from "expo-image";
 import { useTheme } from "expo-router";
-import { Keyboard, Pressable, Text, View } from "react-native";
+import { useEffect, useRef } from "react";
+import { Keyboard, Pressable, Text, View, type ViewInstance } from "react-native";
 
 import { haptics } from "@/lib/haptics";
 
+import type { StayBounds } from "../stay-transition";
 import type { Stay } from "../stays";
 import { useTrips } from "../trips";
 
@@ -15,32 +17,62 @@ type StayCardProps = {
   width: number;
   fontScale: number;
   planned?: boolean;
-  onPress: () => void;
+  hidden?: boolean;
+  onPress: (bounds: StayBounds | null) => void;
+  registerMeasure?: (stayId: string, measure: () => Promise<StayBounds | null>) => () => void;
 };
 
-export function StayCard({ stay, width, fontScale, planned, onPress }: StayCardProps) {
+function measureView(view: ViewInstance | null) {
+  return new Promise<StayBounds | null>((resolve) => {
+    if (!view) {
+      resolve(null);
+      return;
+    }
+    view.measureInWindow((x, y, width, height) => {
+      resolve(width > 0 && height > 0 ? { x, y, width, height } : null);
+    });
+  });
+}
+
+export function StayCard({
+  stay,
+  width,
+  fontScale,
+  planned,
+  hidden,
+  onPress,
+  registerMeasure,
+}: StayCardProps) {
   const { colors } = useTheme();
   const { saved, toggleSaved, trips } = useTrips();
+  const photoRef = useRef<ViewInstance>(null);
   const liked = saved.includes(stay);
   const dates = planned && trips.find((trip) => trip.stay === stay)?.dates;
 
+  useEffect(() => {
+    if (!registerMeasure) return;
+    return registerMeasure(stay.id, () => measureView(photoRef.current));
+  }, [registerMeasure, stay.id]);
+
   return (
-    <View style={{ width }}>
+    <View style={{ width, opacity: hidden ? 0 : 1 }}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${stay.name} in ${stay.city}, ${dates ? dates + ", $" + stay.price * 2 + " for 2 nights" : "$" + stay.price + " per night"}, rated ${stay.rating}`}
         onPress={() => {
           Keyboard.dismiss();
-          onPress();
+          void measureView(photoRef.current).then(onPress);
         }}
         style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
       >
-        <Image
-          source={stay.photo}
-          contentFit="cover"
-          contentPosition={stay.id === "ridge" ? "left" : "center"}
-          style={{ width: "100%", aspectRatio: 1, borderRadius: 18 }}
-        />
+        <View ref={photoRef} collapsable={false}>
+          <Image
+            source={stay.photo}
+            contentFit="cover"
+            contentPosition={stay.id === "ridge" ? "left" : "center"}
+            style={{ width: "100%", aspectRatio: 1, borderRadius: 18 }}
+          />
+        </View>
         {fontScale <= 1.15 && Number(stay.rating) >= 4.97 && (
           <View className="absolute left-2.5 top-3 rounded-full bg-white px-2 py-1">
             <Text className="text-[10px] font-semibold text-black">Guest favorite</Text>
