@@ -8,7 +8,12 @@ export default function Layout() {
         headerShadowVisible: true,
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Explore' }} />
+      <Stack.Screen
+        name="index"
+        options={{
+          title: 'Explore',
+        }}
+      />
     </Stack>
   );
 }

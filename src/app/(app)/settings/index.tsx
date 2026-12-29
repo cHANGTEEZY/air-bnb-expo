@@ -1,3 +1,3 @@
-import Settings from "@/features/settings";
+import Settings from '@/features/settings';
 
 export default Settings;
