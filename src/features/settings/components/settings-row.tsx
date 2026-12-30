@@ -2,7 +2,8 @@ import { type ComponentProps, type ReactNode } from "react";
 
 import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
 import { HugeiconsIcon } from "@hugeicons/react-native";
-import { ListGroup, PressableFeedback } from "heroui-native";
+import { ListGroup } from "heroui-native/list-group";
+import {PressableFeedback} from "heroui-native/pressable-feedback"
 import { useCSSVariable } from "uniwind";
 
 import { SettingsIconTile } from "./settings-icon-tile";
