@@ -1,9 +1,14 @@
-import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
-import { HugeiconsIcon } from "@hugeicons/react-native";
-import { useTheme } from "expo-router";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
-
-import { categories, sorts, type CategoryLabel, type SortOption } from "../explore-options";
+import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+import { HugeiconsIcon } from '@hugeicons/react-native';
+import { useTheme } from 'expo-router';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { DepthButton } from '@/components/buttons/depth-button';
+import {
+  categories,
+  sorts,
+  type CategoryLabel,
+  type SortOption,
+} from '../explore-options';
 
 type ExploreFiltersProps = {
   query: string;
@@ -26,7 +31,7 @@ export function ExploreFilters({
 
   return (
     <View>
-      {process.env.EXPO_OS === "web" && (
+      {process.env.EXPO_OS === 'web' && (
         <View className="mt-2 flex-row items-center gap-3 rounded-full bg-surface-secondary px-5">
           <HugeiconsIcon icon={Search01Icon} size={20} color={colors.text} />
           <TextInput
@@ -38,7 +43,9 @@ export function ExploreFilters({
           />
           <Pressable
             accessibilityRole="button"
-            onPress={() => onSortChange(sorts[(sorts.indexOf(sort) + 1) % sorts.length])}
+            onPress={() =>
+              onSortChange(sorts[(sorts.indexOf(sort) + 1) % sorts.length])
+            }
           >
             <Text className="font-medium text-accent">{sort}</Text>
           </Pressable>
@@ -48,46 +55,24 @@ export function ExploreFilters({
         horizontal
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        // Bleed into the grid's 18pt gutter so buttons and shadows aren't clipped.
+        style={{ marginHorizontal: -18 }}
         contentContainerStyle={{
-          gap: 22,
-          flexGrow: 1,
-          justifyContent: "space-between",
+          gap: 8,
+          paddingHorizontal: 18,
           paddingTop: 12,
           paddingBottom: 18,
         }}
       >
-        {categories.map(([label, icon]) => {
-          const selected = category === label;
-          return (
-            <Pressable
-              key={label}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => onCategoryChange(label)}
-              className="min-w-12 items-center gap-1 pb-2"
-              style={{
-                borderBottomWidth: 2,
-                borderColor: selected ? colors.primary : "transparent",
-              }}
-            >
-              <HugeiconsIcon
-                icon={icon}
-                color={selected ? colors.primary : colors.text}
-                size={25}
-                strokeWidth={1.65}
-              />
-              <Text
-                className={
-                  selected
-                    ? "text-xs font-semibold text-accent"
-                    : "text-xs font-medium text-foreground"
-                }
-              >
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        {categories.map(([label, icon]) => (
+          <DepthButton
+            key={label}
+            label={label}
+            icon={icon}
+            active={category === label}
+            onPress={() => onCategoryChange(label)}
+          />
+        ))}
       </ScrollView>
     </View>
   );

@@ -22,6 +22,7 @@
         "expo-glass-effect": "~59.0.0",
         "expo-haptics": "~59.0.0",
         "expo-image": "~59.0.5",
+        "expo-linear-gradient": "~59.0.0",
         "expo-linking": "~59.0.1",
         "expo-network": "~59.0.0",
         "expo-router": "~59.0.7",
@@ -899,6 +900,8 @@
     "expo-image": ["expo-image@59.0.5", "", { "dependencies": { "expo-observe-interface": "~59.0.1", "sf-symbols-typescript": "^2.2.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*", "react-native-web": "*" }, "optionalPeers": ["react-native-web"] }, "sha512-3hCyWGRXVBR3c4YzuVNK4goP4abpcDMt3U9RIDPY6KsR5ymI9n3FanuPLL56IYnR/xk5rSsJJ2mFA0o6NauidQ=="],
 
     "expo-keep-awake": ["expo-keep-awake@59.0.0", "", { "peerDependencies": { "expo": "*", "react": "*" } }, "sha512-+YnyraSAeurNbprBda/tRA1NGurix1GoboaEPiofTZ8aPiKKDG7C8P8CtVDVDtOaaXsfFZ2xibf23KLT1eXTaw=="],
+
+    "expo-linear-gradient": ["expo-linear-gradient@59.0.0", "", { "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-AEW59LkTIqYjYbAYBvth9knFGw6rOxdhdenkfxhf/Jf7h5+5zqlLhr+TT2hwekaMvl4/66R9yIGTrVzs5U3sRQ=="],
 
     "expo-linking": ["expo-linking@59.0.1", "", { "dependencies": { "expo-constants": "~59.0.1", "invariant": "^2.2.4" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-OSAh93UzDyyKy2pOpoIzcw1CSA0OYJJq0jezA4+ZmEjT+GvgO8omHfWfP5wQZxbvV0NTmdMe6GcyVoH8+zwQkQ=="],
 
