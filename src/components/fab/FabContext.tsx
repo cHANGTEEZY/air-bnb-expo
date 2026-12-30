@@ -6,6 +6,8 @@ export type FabContextValue = {
   open: boolean;
   position: FabPosition;
   itemCount: number;
+  /** Inset that lines item icons up with the center of the main button. */
+  itemInset: number;
   /** Called by a `Fab.Item` after its own `onPress`, to collapse the menu. */
   closeMenu: () => void;
 };

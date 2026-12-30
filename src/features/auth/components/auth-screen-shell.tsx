@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
-import { ScrollView } from "react-native";
+import type { ReactNode } from 'react';
+import { ScrollView } from 'react-native';
 
-import KeyboardAvoidingWrapper from "@/components/layouts/KeyboardAvoidingWrapper";
+import KeyboardAvoidingWrapper from '@/components/layouts/KeyboardAvoidingWrapper';
 
 export default function AuthScreenShell({ children }: { children: ReactNode }) {
   return (
@@ -9,7 +9,7 @@ export default function AuthScreenShell({ children }: { children: ReactNode }) {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ flexGrow: 1, padding: 20 }}
+        contentContainerStyle={{ padding: 20 }}
       >
         {children}
       </ScrollView>
