@@ -11,18 +11,15 @@ import { haptics } from "@/lib/haptics";
 import { Avatar } from "heroui-native/avatar";
 
 import {
-  File01Icon,
-  HelpCircleIcon,
-  Settings01Icon,
-  Shield01Icon,
+    File01Icon,
+    HelpCircleIcon,
+    Settings01Icon,
+    Shield01Icon,
 } from "@hugeicons/core-free-icons";
 import { SettingsCard } from "./components/settings-card";
 import { SettingsRow } from "./components/settings-row";
 import { SettingsSection } from "./components/settings-section";
-import {
-  getAppearanceLabel,
-  resolveAppearancePreference,
-} from "./lib/appearance";
+import { resolveAppearancePreference } from "./lib/appearance";
 
 export default function Settings() {
   const { data: session } = useSession();
@@ -116,7 +113,7 @@ export default function Settings() {
       <SettingsSection formless>
         <SettingsRow
           title="Appearance"
-          description={getAppearanceLabel(appearance)}
+          // description={getAppearanceLabel(appearance)}
           icon={PaintBrush01Icon}
           iconBackground="#7361BA"
           iconColor={iconColor}
@@ -128,28 +125,28 @@ export default function Settings() {
           icon={Settings01Icon}
           iconBackground="#2D7FF9"
           iconColor={iconColor}
-          onPress={() => console.log("pressed account settings")}
+          onPress={() => router.push("/settings/account-settings")}
         />
         <SettingsRow
           title="Privacy"
           icon={Shield01Icon}
           iconBackground="#22A06B"
           iconColor={iconColor}
-          onPress={() => console.log("pressed privacy")}
+          onPress={() => router.push("/settings/privacy")}
         />
         <SettingsRow
           title="Legal"
           icon={File01Icon}
           iconBackground="#64748B"
           iconColor={iconColor}
-          onPress={() => console.log("pressed legal")}
+          onPress={() => router.push("/settings/legal")}
         />
         <SettingsRow
           title="Get help"
           icon={HelpCircleIcon}
           iconBackground="#E97724"
           iconColor={iconColor}
-          onPress={() => console.log("pressed get help")}
+          onPress={() => router.push("/settings/get-help")}
         />
         <SettingsRow
           title={session ? "Sign out" : "Sign in"}

@@ -2,9 +2,12 @@ import { useTheme } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 
 import { TripProvider } from '@/features/home/trips';
+import { useSession } from '@/api';
 
 export default function AppLayout() {
   const { colors } = useTheme();
+  const data = useSession();
+
   return (
     <TripProvider>
       <NativeTabs
@@ -30,7 +33,7 @@ export default function AppLayout() {
           />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="settings">
-          <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Label>{data.data?.session ? "Profile" : "Log in"}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon
             sf={{ default: 'person.circle', selected: 'person.circle.fill' }}
             md="account_circle"
