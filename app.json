@@ -8,7 +8,7 @@
     "scheme": "airbnb",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/airbnb.icon",
       "bundleIdentifier": "com.changteezy.airbnb",
       "appleTeamId": "XPZVK3T5VQ"
     },
