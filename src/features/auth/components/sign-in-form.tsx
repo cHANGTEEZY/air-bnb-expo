@@ -29,7 +29,8 @@ export function SignInForm() {
     validators: {
       onSubmit: signInSchema,
     },
-    onSubmitInvalid: () => haptics.error("Check your email and password"),
+    onSubmitInvalid: () =>
+      haptics.error().showToast({ title: "Check your email and password" }),
     onSubmit: async ({ value }) => {
       setError(null);
       try {
@@ -39,7 +40,7 @@ export function SignInForm() {
         });
 
         if (signInError) {
-          haptics.error("Couldn’t sign in");
+          haptics.error().showToast({ title: "Couldn’t sign in" });
           setError(
             signInError.message ??
               "That email or password doesn't match. Try again.",
@@ -49,10 +50,10 @@ export function SignInForm() {
 
         await refetch();
         router.dismissTo("/");
-        haptics.success("Signed in");
+        haptics.success().showToast({ title: "Signed in" });
       } catch (err) {
         logger.error("sign-in failed", err);
-        haptics.error("Couldn’t sign in");
+        haptics.error().showToast({ title: "Couldn’t sign in" });
         setError(
           err instanceof Error
             ? "That email or password doesn't match. Try again."

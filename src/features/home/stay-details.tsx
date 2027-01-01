@@ -463,12 +463,17 @@ export function StayDetails({
                 onPress={() => {
                   toggleTrip({ stay, dates });
                   void requestClose();
-                  if (trip) haptics.info('Trip removed', stay.name);
-                  else
-                    haptics.success(
-                      'Added to Trips',
-                      `${stay.name} · ${dates}`,
-                    );
+                  if (trip) {
+                    haptics.info().showToast({
+                      title: 'Trip removed',
+                      description: stay.name,
+                    });
+                  } else {
+                    haptics.success().showToast({
+                      title: 'Added to Trips',
+                      description: `${stay.name} · ${dates}`,
+                    });
+                  }
                 }}
               >
                 <Button.Label>

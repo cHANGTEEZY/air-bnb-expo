@@ -1,3 +1,4 @@
+import { haptics } from '@/lib/haptics';
 import { useTheme } from 'expo-router';
 import LottieView from 'lottie-react-native';
 import { useCallback, useEffect, useRef } from 'react';
@@ -26,6 +27,7 @@ export function ModeTransition({
     if (completed.current) return;
     completed.current = true;
     onComplete();
+    haptics.success();
   }, [onComplete]);
 
   useEffect(() => {
