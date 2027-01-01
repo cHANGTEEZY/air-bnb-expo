@@ -12,6 +12,7 @@ export default function Layout() {
         name="index"
         options={{
           title: 'Explore',
+          headerTitleAlign: 'left',
         }}
       />
     </Stack>
