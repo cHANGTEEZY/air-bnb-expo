@@ -1,16 +1,48 @@
-import { useTheme } from 'expo-router';
+import { router, useTheme } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import { Stack } from 'expo-router/stack';
+import { useEffect, useRef } from 'react';
 
+import { useSession } from '@/api';
 import { ModeTransition } from '@/components/storyboard/switching-mode';
-import { AppModeContext, useStoredAppMode } from '@/hooks/use-app-mode';
+import { TravellingAccountDialog } from '@/features/settings/components/travelling-account-dialog';
+import { AppModeContext, useAppModeState } from '@/hooks/use-app-mode';
 
 export default function AppLayout() {
-  const { colors } = useTheme();
-  const mode = useStoredAppMode();
-  if (mode.isLoading) return null;
+  const { data, isPending } = useSession();
+  const sessionId = data?.session.id;
+  const previousSession = useRef<string | null | undefined>(undefined);
 
+  // Once the auth sheets close, select the new session's home tab even if
+  // the guest opened sign-in from Settings.
+  useEffect(() => {
+    if (isPending) return;
+    if (
+      sessionId &&
+      previousSession.current !== undefined &&
+      previousSession.current !== sessionId
+    ) {
+      router.replace('/(app)/(home)');
+    }
+    previousSession.current = sessionId ?? null;
+  }, [isPending, sessionId]);
+
+  if (isPending) return null;
+  return <AppTabs key={sessionId ?? 'guest'} />;
+}
+
+function AppTabs() {
+  const { colors } = useTheme();
+  const mode = useAppModeState();
   const { isHost, isSignedIn } = mode;
+  const previousHost = useRef(isHost);
+
+  useEffect(() => {
+    if (previousHost.current !== isHost) {
+      router.replace(isHost ? '/today' : '/(app)/(home)');
+      previousHost.current = isHost;
+    }
+  }, [isHost]);
 
   return (
     <AppModeContext value={mode}>
@@ -71,6 +103,7 @@ export default function AppLayout() {
           />
         </NativeTabs.Trigger>
       </NativeTabs>
+      <TravellingAccountDialog />
       {mode.isSwitching && (
         <ModeTransition toHost={!isHost} onComplete={mode.completeSwitch} />
       )}

@@ -1,5 +1,6 @@
 export const ENDPOINTS = {
   users: {
+    travellingAccount: "/api/v1/users/me/travelling-account",
     list: "/users",
     detail: (id: string) => `/users/${id}`,
     create: "/users",

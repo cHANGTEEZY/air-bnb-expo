@@ -1,5 +1,4 @@
 import { useForm } from "@tanstack/react-form";
-import { router } from "expo-router";
 import { useRef, useState } from "react";
 import { type TextInputInstance, View } from "react-native";
 
@@ -18,6 +17,8 @@ import { AuthFooter } from "./auth-footer";
 
 export function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
+  const lastNameRef = useRef<TextInputInstance>(null);
+  const usernameRef = useRef<TextInputInstance>(null);
   const emailRef = useRef<TextInputInstance>(null);
   const passwordRef = useRef<TextInputInstance>(null);
   const confirmPasswordRef = useRef<TextInputInstance>(null);
@@ -25,7 +26,9 @@ export function SignUpForm() {
 
   const form = useForm({
     defaultValues: {
-      name: "",
+      firstName: "",
+      lastName: "",
+      username: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -38,8 +41,13 @@ export function SignUpForm() {
     onSubmit: async ({ value }) => {
       setError(null);
       try {
+        const firstName = value.firstName.trim();
+        const lastName = value.lastName.trim();
         const { error: signUpError } = await authClient.signUp.email({
-          name: value.name.trim(),
+          name: [firstName, lastName].filter(Boolean).join(" "),
+          firstName,
+          lastName: lastName || undefined,
+          username: value.username.trim() || undefined,
           email: value.email.trim(),
           password: value.password,
         });
@@ -54,7 +62,6 @@ export function SignUpForm() {
         }
 
         await refetch();
-        router.dismissTo("/");
         haptics.success().showToast({ title: "Account created" });
       } catch (err) {
         logger.error("sign-up failed", err);
@@ -81,18 +88,59 @@ export function SignUpForm() {
           </Alert>
         ) : null}
 
-        <form.Field name="name">
+        <form.Field name="firstName">
           {(field) => (
             <AuthField
-              label="Name"
-              placeholder="Your name"
+              label="First name"
+              placeholder="Your first name"
               value={field.state.value}
               onChangeText={field.handleChange}
               onBlur={field.handleBlur}
               error={getFieldError(field.state.meta.errors)}
               autoCapitalize="words"
-              autoComplete="name"
-              textContentType="name"
+              autoComplete="given-name"
+              textContentType="givenName"
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => lastNameRef.current?.focus()}
+            />
+          )}
+        </form.Field>
+
+        <form.Field name="lastName">
+          {(field) => (
+            <AuthField
+              ref={lastNameRef}
+              label="Last name (optional)"
+              placeholder="Your last name"
+              value={field.state.value}
+              onChangeText={field.handleChange}
+              onBlur={field.handleBlur}
+              error={getFieldError(field.state.meta.errors)}
+              autoCapitalize="words"
+              autoComplete="family-name"
+              textContentType="familyName"
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => usernameRef.current?.focus()}
+            />
+          )}
+        </form.Field>
+
+        <form.Field name="username">
+          {(field) => (
+            <AuthField
+              ref={usernameRef}
+              label="Username (optional)"
+              placeholder="Choose a username"
+              value={field.state.value}
+              onChangeText={field.handleChange}
+              onBlur={field.handleBlur}
+              error={getFieldError(field.state.meta.errors)}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="username-new"
+              textContentType="username"
               returnKeyType="next"
               submitBehavior="submit"
               onSubmitEditing={() => emailRef.current?.focus()}

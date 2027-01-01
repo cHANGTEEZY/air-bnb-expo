@@ -14,7 +14,9 @@ To enable the optional Better Auth screens, copy `.env.example` to `.env` and se
 - Tap a photo to see its details. The photo expands from the card and returns to the same card when closed. Close it to return to the same results and scroll position. Android Back also dismisses the details.
 - Tap a heart to add or remove a favorite in Saved. Choose a weekend and add it to Trips. Open a planned stay to remove it.
 - Switch the theme in settings → Appearance.
-- Once signed in, choose Profile → Become a host to see Today, Calendar, Listings, Messages, and Menu. The first four are template screens. Choose Menu → Switch to traveling to return.
+- Signup creates a linked travelling account automatically. Sign-in opens Explore. Older logins without a travelling account can link one from the prompt or later from Profile → Create travelling account.
+- Tap your name in Profile or Menu to view your Better Auth signup details. Last name and username are optional.
+- Use Profile → Switch to hosting to see Today, Calendar, Listings, Messages, and Menu. The first four are template screens. Each new session starts in travelling.
 
 Saved stays and trips live in memory for the current app session. Prices are sample USD estimates for two nights. No reservations, payments or account synchronization are performed.
 

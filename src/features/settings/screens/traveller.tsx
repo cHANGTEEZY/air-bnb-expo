@@ -1,26 +1,26 @@
 import { useAppMode } from '@/hooks/use-app-mode';
 import { router } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useUniwind } from 'uniwind';
 
 import { useTrips } from '@/features/home/trips';
-import { useSession } from '@/lib/auth-client';
-import { Avatar } from 'heroui-native/avatar';
 
+import Luggage01Icon from '@hugeicons/core-free-icons/Luggage01Icon';
 import PaintBrush01Icon from '@hugeicons/core-free-icons/PaintBrush01Icon';
 import File01Icon from '@hugeicons/core-free-icons/File01Icon';
 import HelpCircleIcon from '@hugeicons/core-free-icons/HelpCircleIcon';
 import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
 import Shield01Icon from '@hugeicons/core-free-icons/Shield01Icon';
 
+import { ProfileSummary } from '../components/profile-summary';
 import { SettingsCard } from '../components/settings-card';
 import { SessionRow } from '../components/session-row';
 import { SettingsRow } from '../components/settings-row';
 import { SettingsSection } from '../components/settings-section';
 
 export default function TravellerProfile() {
-  const { isSignedIn, switchMode } = useAppMode();
-  const { data: session } = useSession();
+  const { isSignedIn, switchMode, hasTravellingAccount, promptCreation } =
+    useAppMode();
   const { theme } = useUniwind();
   const { saved, trips } = useTrips();
 
@@ -30,30 +30,9 @@ export default function TravellerProfile() {
     <View style={{ flex: 1 }}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 24 }}
+        contentContainerStyle={{ padding: 20, paddingBottom: isSignedIn ? 120 : 40, gap: 24 }}
       >
-        <View className="flex-row items-center gap-4">
-          <Avatar size="lg" className="size-20 bg-accent">
-            <Avatar.Fallback
-              classNames={{ text: 'text-2xl font-bold text-accent-foreground' }}
-            >
-              {session?.user.name?.trim().slice(0, 1).toUpperCase() || 'G'}
-            </Avatar.Fallback>
-          </Avatar>
-          <View className="flex-1 gap-1">
-            <Text className="text-2xl font-semibold text-foreground">
-              {session?.user.name || 'Guest'}
-            </Text>
-            <Text className="text-muted">
-              {session?.user.email || 'Exploring with Airbnb'}
-            </Text>
-            {isSignedIn && (
-              <Text className="text-muted">
-                {saved.length} saved · {trips.length} planned
-              </Text>
-            )}
-          </View>
-        </View>
+        <ProfileSummary detail={`${saved.length} saved · ${trips.length} planned`} />
         {isSignedIn && (
           <View className="gap-3 pt-3">
             <View className="flex-row gap-3">
@@ -89,6 +68,15 @@ export default function TravellerProfile() {
           </View>
         )}
         <SettingsSection formless>
+          {isSignedIn && !hasTravellingAccount && (
+            <SettingsRow
+              title="Create travelling account"
+              icon={Luggage01Icon}
+              iconBackground="#D91F50"
+              iconColor={iconColor}
+              onPress={promptCreation}
+            />
+          )}
           <SettingsRow
             title="Appearance"
             icon={PaintBrush01Icon}

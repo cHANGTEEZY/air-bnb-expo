@@ -1,5 +1,6 @@
 import { create, type AxiosInstance } from 'axios';
 import { router } from 'expo-router';
+import { Platform } from 'react-native';
 
 import { getCookie } from '@/lib/auth-client';
 import { getApiUrl } from '@/utils/env';
@@ -30,7 +31,7 @@ export function createApiClient(): AxiosInstance {
     headers: {
       'Content-Type': 'application/json',
     },
-    withCredentials: false,
+    withCredentials: Platform.OS === 'web',
     paramsSerializer: {
       serialize: serializeParams,
     },
@@ -38,7 +39,7 @@ export function createApiClient(): AxiosInstance {
 
   client.interceptors.request.use(
     config => {
-      const cookies = getCookie();
+      const cookies = Platform.OS === 'web' ? undefined : getCookie();
       if (cookies) {
         config.headers.Cookie = cookies;
       }

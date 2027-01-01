@@ -1,5 +1,4 @@
 import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
-import Exchange01Icon from '@hugeicons/core-free-icons/Exchange01Icon';
 import HelpCircleIcon from '@hugeicons/core-free-icons/HelpCircleIcon';
 import PaintBrush01Icon from '@hugeicons/core-free-icons/PaintBrush01Icon';
 import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
@@ -7,7 +6,7 @@ import { Image } from 'expo-image';
 import { router, useTheme } from 'expo-router';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { useAppMode } from '@/hooks/use-app-mode';
+import { ProfileSummary } from '../components/profile-summary';
 import { SessionRow } from '../components/session-row';
 import { SettingsRow } from '../components/settings-row';
 import { SettingsSection } from '../components/settings-section';
@@ -22,16 +21,16 @@ function openResources() {
 
 export default function HostMenu() {
   const { dark } = useTheme();
-  const { switchMode } = useAppMode();
 
   return (
     <View style={{ flex: 1 }}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40 }}
+        contentContainerStyle={{ padding: 20, paddingBottom: 120, gap: 24 }}
       >
+        <ProfileSummary />
         <View
-          className="my-12 items-center rounded-3xl px-5 py-5"
+          className="items-center rounded-3xl px-5 py-5"
           style={{ backgroundColor: dark ? '#292826' : '#f5f2ed' }}
         >
           <Image
@@ -56,7 +55,6 @@ export default function HostMenu() {
         <SettingsSection formless>
           <SettingsRow
             title="Appearance"
-
             icon={PaintBrush01Icon}
             iconBackground="#7361BA"
             iconColor={dark ? 'white' : 'black'}
@@ -82,14 +80,6 @@ export default function HostMenu() {
             iconBackground="transparent"
             iconColor={dark ? 'white' : 'black'}
             onPress={() => router.push('/settings/get-help')}
-          />
-          <SettingsRow
-            title="Switch to traveling"
-            icon={Exchange01Icon}
-            iconBackground="transparent"
-            iconColor={dark ? 'white' : 'black'}
-            onPress={switchMode}
-            trailing={null}
           />
           <SessionRow />
         </SettingsSection>

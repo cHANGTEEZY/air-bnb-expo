@@ -8,6 +8,16 @@ import type {
 } from "@/api/types";
 
 export const usersApi = {
+  async createTravellingAccount() {
+    const { data } = await api.put<{
+      data: {
+        hasTravellingAccount: boolean;
+        travellingAccount: { userId: string; createdAt: string };
+      };
+    }>(ENDPOINTS.users.travellingAccount, {});
+    return data.data;
+  },
+
   list: async (params?: { q?: string }) => {
     const response = await api.get<UsersListResponse>(ENDPOINTS.users.list, {
       params,

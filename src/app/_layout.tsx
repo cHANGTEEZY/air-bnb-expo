@@ -15,6 +15,7 @@ import {
   useScreenBackgroundColor,
   useStackContentStyle,
 } from '@/hooks/use-navigation-theme';
+import { useSession } from '@/lib/auth-client';
 import { useAppFonts } from '@/lib/fonts';
 import { AppProviders } from '@/providers/app-providers';
 
@@ -23,6 +24,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 });
 
 export default function RootLayout() {
+  const { data: session } = useSession();
   const [fontsLoaded, fontError] = useAppFonts();
   const navigationTheme = useNavigationTheme();
   const stackContentStyle = useStackContentStyle();
@@ -74,17 +76,19 @@ export default function RootLayout() {
                     presentation: 'fullScreenModal',
                   }}
                 />
-                <Stack.Screen
-                  name="(auth)/sign-in"
-                  options={{ title: 'Sign in', presentation: 'pageSheet' }}
-                />
-                <Stack.Screen
-                  name="(auth)/sign-up"
-                  options={{
-                    title: 'Create account',
-                    presentation: 'pageSheet',
-                  }}
-                />
+                <Stack.Protected guard={!session}>
+                  <Stack.Screen
+                    name="(auth)/sign-in"
+                    options={{ title: 'Sign in', presentation: 'pageSheet' }}
+                  />
+                  <Stack.Screen
+                    name="(auth)/sign-up"
+                    options={{
+                      title: 'Create account',
+                      presentation: 'pageSheet',
+                    }}
+                  />
+                </Stack.Protected>
               </Stack>
             </AppProviders>
           </HeroUINativeProvider>
