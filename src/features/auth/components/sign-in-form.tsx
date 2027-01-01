@@ -1,20 +1,19 @@
-import { useForm } from "@tanstack/react-form";
-import { router } from "expo-router";
-import { useRef, useState } from "react";
-import { type TextInputInstance, View } from "react-native";
+import { useForm } from '@tanstack/react-form';
+import { useRef, useState } from 'react';
+import { type TextInputInstance, View } from 'react-native';
 
-import { authClient, useSession } from "@/lib/auth-client";
-import { haptics } from "@/lib/haptics";
-import { logger } from "@/utils/logger";
-import { getFieldError } from "@/utils/errors";
+import { authClient, useSession } from '@/lib/auth-client';
+import { haptics } from '@/lib/haptics';
+import { logger } from '@/utils/logger';
+import { getFieldError } from '@/utils/errors';
 
-import { Alert } from "heroui-native/alert";
-import { Button } from "heroui-native/button";
-import { Spinner } from "heroui-native/spinner";
+import { Alert } from 'heroui-native/alert';
+import { Button } from 'heroui-native/button';
+import { Spinner } from 'heroui-native/spinner';
 
-import { signInSchema } from "../schemas";
-import { AuthField, AuthPasswordField } from "./auth-field";
-import { AuthFooter } from "./auth-footer";
+import { signInSchema } from '../schemas';
+import { AuthField, AuthPasswordField } from './auth-field';
+import { AuthFooter } from './auth-footer';
 
 export function SignInForm() {
   const [error, setError] = useState<string | null>(null);
@@ -23,14 +22,14 @@ export function SignInForm() {
 
   const form = useForm({
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
     validators: {
       onSubmit: signInSchema,
     },
     onSubmitInvalid: () =>
-      haptics.error().showToast({ title: "Check your email and password" }),
+      haptics.error().showToast({ title: 'Check your email and password' }),
     onSubmit: async ({ value }) => {
       setError(null);
       try {
@@ -40,7 +39,7 @@ export function SignInForm() {
         });
 
         if (signInError) {
-          haptics.error().showToast({ title: "Couldn’t sign in" });
+          haptics.error().showToast({ title: 'Couldn’t sign in' });
           setError(
             signInError.message ??
               "That email or password doesn't match. Try again.",
@@ -49,15 +48,14 @@ export function SignInForm() {
         }
 
         await refetch();
-        router.dismissTo("/");
-        haptics.success().showToast({ title: "Signed in" });
+        haptics.success().showToast({ title: 'Signed in' });
       } catch (err) {
-        logger.error("sign-in failed", err);
-        haptics.error().showToast({ title: "Couldn’t sign in" });
+        logger.error('sign-in failed', err);
+        haptics.error().showToast({ title: 'Couldn’t sign in' });
         setError(
           err instanceof Error
             ? "That email or password doesn't match. Try again."
-            : "Sign in failed. Please try again.",
+            : 'Sign in failed. Please try again.',
         );
       }
     },
@@ -77,7 +75,7 @@ export function SignInForm() {
         ) : null}
 
         <form.Field name="email">
-          {(field) => (
+          {field => (
             <AuthField
               label="Email"
               placeholder="you@example.com"
@@ -98,7 +96,7 @@ export function SignInForm() {
         </form.Field>
 
         <form.Field name="password">
-          {(field) => (
+          {field => (
             <AuthPasswordField
               ref={passwordRef}
               label="Password"
@@ -115,8 +113,8 @@ export function SignInForm() {
           )}
         </form.Field>
 
-        <form.Subscribe selector={(state) => state.isSubmitting}>
-          {(isSubmitting) => (
+        <form.Subscribe selector={state => state.isSubmitting}>
+          {isSubmitting => (
             <Button
               variant="primary"
               size="md"

@@ -15,6 +15,27 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <ScrollViewStyleReset />
         <style>{`
+          /* Keep the web tab bar above the page title and profile actions. */
+          [role="tablist"][aria-label="Main"] {
+            --expo-router-tabs-active-background-color: var(--accent, #d91f50);
+            --expo-router-tabs-active-text-color: var(--accent-foreground, white);
+            --expo-router-tabs-text-color: var(--muted, #68666b);
+            position: static;
+            transform: none;
+            align-self: center;
+            flex-shrink: 0;
+            margin: max(8px, env(safe-area-inset-top)) 0 4px;
+            max-width: 100%;
+          }
+          [role="tablist"][aria-label="Main"] ~ [role="tabpanel"] {
+            min-height: 0;
+          }
+          @media (max-width: 520px) {
+            [role="tablist"][aria-label="Main"] [role="tab"] {
+              padding: 0 2vw;
+              --expo-router-tabs-font-size: 14px;
+            }
+          }
           .stay-details-actions-web {
             top: calc(env(safe-area-inset-top, 0px) + 8px);
           }

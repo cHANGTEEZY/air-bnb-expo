@@ -13,7 +13,12 @@ export const signInSchema = z.object({
 
 export const signUpSchema = z
   .object({
-    name: z.string().trim().min(1, "Enter your name."),
+    firstName: z.string().trim().min(1, "Enter your first name."),
+    lastName: z.string().trim(),
+    username: z.string().trim().refine(
+      (value) => !value || /^[A-Za-z0-9_.]{3,30}$/.test(value),
+      "Use 3–30 letters, numbers, periods or underscores.",
+    ),
     email: z
       .string()
       .trim()
