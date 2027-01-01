@@ -27,9 +27,7 @@ export function ModeTransition({
     if (completed.current) return;
     completed.current = true;
     onComplete();
-    haptics.success().showToast({
-      title: 'hello',
-    });
+    haptics.success();
   }, [onComplete]);
 
   useEffect(() => {
