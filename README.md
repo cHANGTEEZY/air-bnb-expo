@@ -19,20 +19,26 @@ Saved stays and trips live in memory for the current app session. Prices are sam
 
 ## Haptics and toasts
 
-Call the helpers in [haptics.ts](src/lib/haptics.ts) from an event handler or an async callback. The title and description are optional. Success, error and info each show a HeroUI toast, including on web and devices without haptic feedback.
+The helpers in [haptics.ts](src/lib/haptics.ts) trigger feedback immediately without showing a toast. Chain `.showToast()` to show the default message, or pass a `title`, `description`, and other HeroUI options such as `duration`. Toasts also work on web and devices without haptic feedback.
 
 ```ts
-import { haptics } from "@/lib/haptics";
+import { haptics } from '@/lib/haptics';
 
-haptics.success("Added to Trips", "Sunset Ridge");
-haptics.error("Couldn’t sign in", "Check your email and password.");
-haptics.info("Trip removed");
+haptics.success(); // Haptic only
+haptics
+  .success()
+  .showToast({ title: 'Added to Trips', description: 'Sunset Ridge' });
+haptics.error().showToast({
+  title: 'Couldn’t sign in',
+  description: 'Check your email and password.',
+});
+haptics.info().showToast({ title: 'Trip removed', duration: 3000 });
 haptics.selection(); // Haptic only
 ```
 
 ## Implementation
 
-- [Tab routes](src/app/(app)) use native tabs and a [native stack](https://docs.expo.dev/versions/v59.0.0/sdk/router/stack/) per tab.
+- [Tab routes](<src/app/(app)>) use native tabs and a [native stack](https://docs.expo.dev/versions/v59.0.0/sdk/router/stack/) per tab.
 - [Explore](src/features/home/index.tsx) uses a virtualized grid, Expo Router search and an Expo UI sort menu on mobile. Web uses an inline search field and sort control. Explore-only pieces live in [home components](src/features/home/components).
 - [Stay details](src/features/home/stay-details.tsx) use a [React Native Modal](https://reactnative.dev/docs/0.89/modal) controlled by selection state in the grid. The photo expands from the tapped card with Reanimated and reverses on close. No detail route is pushed.
 - [Theme and layout](DESIGN.md) cover the shared design tokens and platform conventions.

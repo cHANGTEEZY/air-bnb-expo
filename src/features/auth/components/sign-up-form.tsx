@@ -33,7 +33,8 @@ export function SignUpForm() {
     validators: {
       onSubmit: signUpSchema,
     },
-    onSubmitInvalid: () => haptics.error("Check the highlighted fields"),
+    onSubmitInvalid: () =>
+      haptics.error().showToast({ title: "Check the highlighted fields" }),
     onSubmit: async ({ value }) => {
       setError(null);
       try {
@@ -44,7 +45,7 @@ export function SignUpForm() {
         });
 
         if (signUpError) {
-          haptics.error("Couldn’t create account");
+          haptics.error().showToast({ title: "Couldn’t create account" });
           setError(
             signUpError.message ??
               "We couldn't create your account. That email may already be in use.",
@@ -54,10 +55,10 @@ export function SignUpForm() {
 
         await refetch();
         router.dismissTo("/");
-        haptics.success("Account created");
+        haptics.success().showToast({ title: "Account created" });
       } catch (err) {
         logger.error("sign-up failed", err);
-        haptics.error("Couldn’t create account");
+        haptics.error().showToast({ title: "Couldn’t create account" });
         setError(
           err instanceof Error
             ? "We couldn't create your account. That email may already be in use."

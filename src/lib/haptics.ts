@@ -1,16 +1,16 @@
-import * as Haptics from "expo-haptics";
-import type { ToastShowConfig } from "heroui-native/toast";
-import { Platform } from "react-native";
+import * as Haptics from 'expo-haptics';
+import type { ToastShowConfig } from 'heroui-native/toast';
+import { Platform } from 'react-native';
 
 export type HapticConfig =
-  | { type: "selection" }
-  | { type: "impact"; style?: Haptics.ImpactFeedbackStyle }
-  | { type: "notification"; style?: Haptics.NotificationFeedbackType }
-  | { type: "custom"; action: () => Promise<void> | void }
-  | { type: "none" };
+  | { type: 'selection' }
+  | { type: 'impact'; style?: Haptics.ImpactFeedbackStyle }
+  | { type: 'notification'; style?: Haptics.NotificationFeedbackType }
+  | { type: 'custom'; action: () => Promise<void> | void }
+  | { type: 'none' };
 
 const DEFAULT_HAPTIC: HapticConfig = {
-  type: "impact",
+  type: 'impact',
   style: Haptics.ImpactFeedbackStyle.Medium,
 };
 
@@ -24,24 +24,24 @@ function isHapticsUnavailableError(error: unknown): boolean {
 export async function runHaptic(
   config: HapticConfig = DEFAULT_HAPTIC,
 ): Promise<void> {
-  if (Platform.OS === "web") return;
+  if (Platform.OS === 'web') return;
 
   try {
     switch (config.type) {
-      case "selection": {
+      case 'selection': {
         await Haptics.selectionAsync();
         return;
       }
-      case "impact": {
+      case 'impact': {
         await Haptics.impactAsync(
           config.style ?? Haptics.ImpactFeedbackStyle.Medium,
         );
         return;
       }
-      case "notification": {
+      case 'notification': {
         const style = config.style ?? Haptics.NotificationFeedbackType.Success;
         if (
-          Platform.OS === "android" &&
+          Platform.OS === 'android' &&
           Platform.Version >= 30 &&
           style !== Haptics.NotificationFeedbackType.Warning
         ) {
@@ -55,11 +55,11 @@ export async function runHaptic(
         }
         return;
       }
-      case "custom": {
+      case 'custom': {
         await config.action();
         return;
       }
-      case "none":
+      case 'none':
       default: {
         return;
       }
@@ -68,7 +68,9 @@ export async function runHaptic(
     if (isHapticsUnavailableError(error)) {
       if (__DEV__ && !hapticsUnavailableWarned) {
         hapticsUnavailableWarned = true;
-        console.warn("[haptics] Native feedback is unavailable on this device.");
+        console.warn(
+          '[haptics] Native feedback is unavailable on this device.',
+        );
       }
       return;
     }
@@ -77,39 +79,52 @@ export async function runHaptic(
 }
 
 type ShowToast = (config: ToastShowConfig) => void;
-let showToast: ShowToast | undefined;
+let showBoundToast: ShowToast | undefined;
 
 // HeroUI exposes its toast manager through React. Bind it once for plain function callers.
 export function bindHapticsToast(show: ShowToast) {
-  showToast = show;
+  showBoundToast = show;
   return () => {
-    if (showToast === show) showToast = undefined;
+    if (showBoundToast === show) showBoundToast = undefined;
   };
 }
 
-function play(config: HapticConfig) {
-  void runHaptic(config).catch((error) => {
-    if (__DEV__) console.warn("[haptics]", error);
+type HapticToastOptions = Omit<ToastShowConfig, 'label'> & { title?: string };
+
+function play(config: HapticConfig, defaults: ToastShowConfig) {
+  void runHaptic(config).catch(error => {
+    if (__DEV__) console.warn('[haptics]', error);
   });
+
+  return {
+    showToast({ title = defaults.label, ...options }: HapticToastOptions = {}) {
+      showBoundToast?.({ ...defaults, ...options, label: title });
+    },
+  };
+}
+
+function selection() {
+  return play(
+    { type: 'selection' },
+    { variant: 'default', label: 'Information', duration: 2500 },
+  );
 }
 
 export const haptics = {
-  success(label = "Success", description?: string) {
-    play({ type: "notification", style: Haptics.NotificationFeedbackType.Success });
-    showToast?.({ variant: "success", label, description, duration: 2500 });
+  success() {
+    return play(
+      { type: 'notification', style: Haptics.NotificationFeedbackType.Success },
+      { variant: 'success', label: 'Success', duration: 2500 },
+    );
   },
 
-  error(label = "Something went wrong", description?: string) {
-    play({ type: "notification", style: Haptics.NotificationFeedbackType.Error });
-    showToast?.({ variant: "danger", label, description, duration: 4000 });
+  error() {
+    return play(
+      { type: 'notification', style: Haptics.NotificationFeedbackType.Error },
+      { variant: 'danger', label: 'Something went wrong', duration: 4000 },
+    );
   },
 
-  info(label = "Information", description?: string) {
-    play({ type: "selection" });
-    showToast?.({ variant: "default", label, description, duration: 2500 });
-  },
-
-  selection() {
-    play({ type: "selection" });
-  },
+  info: selection,
+  selection,
 };

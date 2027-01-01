@@ -39,12 +39,12 @@ export default function TravellerProfile() {
           try {
             const result = await authClient.signOut();
             if (result.error) throw result.error;
-            haptics.success('Signed out');
+            haptics.success().showToast({ title: 'Signed out' });
           } catch {
-            haptics.error(
-              'Couldn’t sign out',
-              'Check your connection and try again.',
-            );
+            haptics.error().showToast({
+              title: 'Couldn’t sign out',
+              description: 'Check your connection and try again.',
+            });
           }
         },
       },
