@@ -1,9 +1,10 @@
-import { useLayoutEffect, useState, type ReactNode } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { useToast } from "heroui-native/toast";
+import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { useToast } from 'heroui-native/toast';
 
-import { bindHapticsToast } from "@/lib/haptics";
-import { createQueryClient } from "@/lib/query-client";
+import { TripProvider } from '@/features/home/trips';
+import { bindHapticsToast } from '@/lib/haptics';
+import { createQueryClient } from '@/lib/query-client';
 
 type AppProvidersProps = {
   children: ReactNode;
@@ -21,7 +22,7 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <HapticsToastBridge />
-      {children}
+      <TripProvider>{children}</TripProvider>
     </QueryClientProvider>
   );
 }
