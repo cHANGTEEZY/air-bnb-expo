@@ -1,3 +1,3 @@
-import AccountSettings from "@/features/settings/screens/account-settings";
+import AccountSettings from '@/features/settings/screens/account-settings';
 
-export default AccountSettings
+export default AccountSettings;

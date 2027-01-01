@@ -1,3 +1,3 @@
-import GetHelp from "@/features/settings/screens/get-help";
+import GetHelp from '@/features/settings/screens/get-help';
 
 export default GetHelp;
