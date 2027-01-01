@@ -68,12 +68,22 @@ export default function RootLayout() {
                   options={{ headerShown: false, title: 'Profile' }}
                 />
                 <Stack.Screen
+                  name="stay/[id]"
+                  options={{
+                    headerShown: false,
+                    presentation: 'fullScreenModal',
+                  }}
+                />
+                <Stack.Screen
                   name="(auth)/sign-in"
-                  options={{ title: 'Sign in' }}
+                  options={{ title: 'Sign in', presentation: 'pageSheet' }}
                 />
                 <Stack.Screen
                   name="(auth)/sign-up"
-                  options={{ title: 'Create account' }}
+                  options={{
+                    title: 'Create account',
+                    presentation: 'pageSheet',
+                  }}
                 />
               </Stack>
             </AppProviders>
