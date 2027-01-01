@@ -13,7 +13,8 @@ To enable the optional Better Auth screens, copy `.env.example` to `.env` and se
 - Search by destination, category or stay name. Filter by category and sort by price or rating.
 - Tap a photo to see its details. The photo expands from the card and returns to the same card when closed. Close it to return to the same results and scroll position. Android Back also dismisses the details.
 - Tap a heart to add or remove a favorite in Saved. Choose a weekend and add it to Trips. Open a planned stay to remove it.
-- Switch the theme in Profile → Appearance.
+- Switch the theme in settings → Appearance.
+- Once signed in, choose Profile → Become a host to see Today, Calendar, Listings, Messages, and Menu. The first four are template screens. Choose Menu → Switch to traveling to return.
 
 Saved stays and trips live in memory for the current app session. Prices are sample USD estimates for two nights. No reservations, payments or account synchronization are performed.
 

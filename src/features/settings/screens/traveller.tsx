@@ -1,15 +1,12 @@
 import { useAppMode } from '@/hooks/use-app-mode';
 import { router } from 'expo-router';
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useUniwind } from 'uniwind';
 
 import { useTrips } from '@/features/home/trips';
-import { authClient, useSession } from '@/lib/auth-client';
-import { haptics } from '@/lib/haptics';
+import { useSession } from '@/lib/auth-client';
 import { Avatar } from 'heroui-native/avatar';
 
-import Login01Icon from '@hugeicons/core-free-icons/Login01Icon';
-import Logout01Icon from '@hugeicons/core-free-icons/Logout01Icon';
 import PaintBrush01Icon from '@hugeicons/core-free-icons/PaintBrush01Icon';
 import File01Icon from '@hugeicons/core-free-icons/File01Icon';
 import HelpCircleIcon from '@hugeicons/core-free-icons/HelpCircleIcon';
@@ -17,45 +14,23 @@ import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
 import Shield01Icon from '@hugeicons/core-free-icons/Shield01Icon';
 
 import { SettingsCard } from '../components/settings-card';
-import { SettingsFab } from '../components/settings-fab';
+import { SessionRow } from '../components/session-row';
 import { SettingsRow } from '../components/settings-row';
 import { SettingsSection } from '../components/settings-section';
 
 export default function TravellerProfile() {
-  const { switchMode } = useAppMode();
+  const { isSignedIn, switchMode } = useAppMode();
   const { data: session } = useSession();
   const { theme } = useUniwind();
   const { saved, trips } = useTrips();
 
   const iconColor = theme === 'light' ? 'black' : 'white';
 
-  function signOut() {
-    Alert.alert('Sign out?', 'You can keep exploring as a guest.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Sign out',
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            const result = await authClient.signOut();
-            if (result.error) throw result.error;
-            haptics.success().showToast({ title: 'Signed out' });
-          } catch {
-            haptics.error().showToast({
-              title: 'Couldn’t sign out',
-              description: 'Check your connection and try again.',
-            });
-          }
-        },
-      },
-    ]);
-  }
-
   return (
     <View style={{ flex: 1 }}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ padding: 20, paddingBottom: 96, gap: 24 }}
+        contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 24 }}
       >
         <View className="flex-row items-center gap-4">
           <Avatar size="lg" className="size-20 bg-accent">
@@ -72,69 +47,73 @@ export default function TravellerProfile() {
             <Text className="text-muted">
               {session?.user.email || 'Exploring with Airbnb'}
             </Text>
-            <Text className="text-muted">
-              {saved.length} saved · {trips.length} planned
-            </Text>
+            {isSignedIn && (
+              <Text className="text-muted">
+                {saved.length} saved · {trips.length} planned
+              </Text>
+            )}
           </View>
         </View>
-        <View className="gap-3 pt-3">
-          <View className="flex-row gap-3">
+        {isSignedIn && (
+          <View className="gap-3 pt-3">
+            <View className="flex-row gap-3">
+              <SettingsCard
+                accessibilityLabel="Past trips"
+                onPress={() => router.push('/trips')}
+              >
+                <SettingsCard.Media
+                  source={require('@/assets/images/travel.png')}
+                />
+                <SettingsCard.Title>Past trips</SettingsCard.Title>
+              </SettingsCard>
+              <SettingsCard accessibilityLabel="Connections">
+                <SettingsCard.Media
+                  source={require('@/assets/images/family.png')}
+                />
+                <SettingsCard.Title>Connections</SettingsCard.Title>
+              </SettingsCard>
+            </View>
             <SettingsCard
-              accessibilityLabel="Past trips"
-              onPress={() => router.push('/trips')}
+              orientation="horizontal"
+              accessibilityLabel="Become a host"
+              onPress={switchMode}
             >
-              {/*<SettingsCard.Badge>NEW</SettingsCard.Badge>*/}
-              <SettingsCard.Media
-                source={require('@/assets/images/travel.png')}
-              />
-              <SettingsCard.Title>Past trips</SettingsCard.Title>
-            </SettingsCard>
-            <SettingsCard accessibilityLabel="Connections">
-              {/*<SettingsCard.Badge>NEW</SettingsCard.Badge>*/}
-              <SettingsCard.Media
-                source={require('@/assets/images/family.png')}
-              />
-              <SettingsCard.Title>Connections</SettingsCard.Title>
+              <SettingsCard.Media source={require('@/assets/images/house.png')} />
+              <SettingsCard.Content>
+                <SettingsCard.Title>Become a host</SettingsCard.Title>
+                <SettingsCard.Description>
+                  It&apos;s easy to start hosting and earn extra income.
+                </SettingsCard.Description>
+              </SettingsCard.Content>
             </SettingsCard>
           </View>
-          <SettingsCard
-            orientation="horizontal"
-            accessibilityLabel="Become a host"
-            onPress={switchMode}
-          >
-            <SettingsCard.Media source={require('@/assets/images/house.png')} />
-            <SettingsCard.Content>
-              <SettingsCard.Title>Become a host</SettingsCard.Title>
-              <SettingsCard.Description>
-                It&apos;s easy to start hosting and earn extra income.
-              </SettingsCard.Description>
-            </SettingsCard.Content>
-          </SettingsCard>
-        </View>
+        )}
         <SettingsSection formless>
           <SettingsRow
             title="Appearance"
-            // description={getAppearanceLabel(appearance)}
             icon={PaintBrush01Icon}
             iconBackground="#7361BA"
             iconColor={iconColor}
             onPress={() => router.push('/settings/appearance')}
           />
-          {/* <SettingsGap /> */}
-          <SettingsRow
-            title="Account settings"
-            icon={Settings01Icon}
-            iconBackground="#2D7FF9"
-            iconColor={iconColor}
-            onPress={() => router.push('/settings/account-settings')}
-          />
-          <SettingsRow
-            title="Privacy"
-            icon={Shield01Icon}
-            iconBackground="#22A06B"
-            iconColor={iconColor}
-            onPress={() => router.push('/settings/privacy')}
-          />
+          {isSignedIn && (
+            <>
+              <SettingsRow
+                title="Account settings"
+                icon={Settings01Icon}
+                iconBackground="#2D7FF9"
+                iconColor={iconColor}
+                onPress={() => router.push('/settings/account-settings')}
+              />
+              <SettingsRow
+                title="Privacy"
+                icon={Shield01Icon}
+                iconBackground="#22A06B"
+                iconColor={iconColor}
+                onPress={() => router.push('/settings/privacy')}
+              />
+            </>
+          )}
           <SettingsRow
             title="Legal"
             icon={File01Icon}
@@ -149,18 +128,9 @@ export default function TravellerProfile() {
             iconColor={iconColor}
             onPress={() => router.push('/settings/get-help')}
           />
-          <SettingsRow
-            title={session ? 'Sign out' : 'Sign in'}
-            icon={session ? Logout01Icon : Login01Icon}
-            iconColor={iconColor}
-            iconBackground="#D91F50"
-            onPress={session ? signOut : () => router.push('/sign-in')}
-            trailing={null}
-          />
+          <SessionRow />
         </SettingsSection>
       </ScrollView>
-
-      <SettingsFab />
     </View>
   );
 }

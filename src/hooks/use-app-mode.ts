@@ -1,23 +1,27 @@
 import { createContext, useContext, useState } from 'react';
 import { Alert } from 'react-native';
 
+import { useSession } from '@/api';
 import { useKeyStore } from './use-key-store';
 
 export function useStoredAppMode() {
+  const { data, isPending } = useSession();
+  const isSignedIn = Boolean(data?.session);
   const { value, setValue, isLoading } = useKeyStore<'host' | 'traveller'>(
     'app-mode',
     'traveller',
   );
-  const isHost = value === 'host';
+  const isHost = isSignedIn && value === 'host';
 
   const [isSwitching, setSwitching] = useState(false);
 
   function switchMode() {
-    setSwitching(true);
+    if (isSignedIn) setSwitching(true);
   }
 
   function completeSwitch() {
     setSwitching(false);
+    if (!isSignedIn) return;
     setValue(isHost ? 'traveller' : 'host').catch(() => {
       Alert.alert(
         'Mode not saved',
@@ -26,7 +30,14 @@ export function useStoredAppMode() {
     });
   }
 
-  return { isHost, switchMode, isLoading, isSwitching, completeSwitch };
+  return {
+    isSignedIn,
+    isHost,
+    isLoading: isLoading || isPending,
+    isSwitching,
+    switchMode,
+    completeSwitch,
+  };
 }
 
 export const AppModeContext = createContext<ReturnType<
